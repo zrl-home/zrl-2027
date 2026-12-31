@@ -1169,7 +1169,18 @@ function frame(now){
 layout();meteors=[[-.46,W*.47,-.05,3.35],[-.78,W*.969,.043,3.72]];nextMeteor=4;
 document.documentElement.classList.add('started');
 // ===== 专属定制：自动开演（写死名字则跳过输入页与准备页，全程不闪） =====
+// 有效期：到 2027-01-07 24:00 过期，之后打开显示祝福已结束
 (function autoStart(){
+ const EXPIRE = new Date('2027-01-08T00:00:00+08:00').getTime();
+ if(Date.now() > EXPIRE){
+  // 已过期：显示一个干净的结束页，不再播动画
+  document.body.innerHTML = '<div style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0a0a1a;color:#d8c68a;font-family:serif;text-align:center;padding:24px;">'
+   + '<div style="font-size:42px;margin-bottom:18px;">✦</div>'
+   + '<div style="font-size:22px;letter-spacing:2px;margin-bottom:12px;">2027 元旦祝福</div>'
+   + '<div style="font-size:15px;color:#9a8f6a;">这波祝福已经送达，感谢相遇。<br/>我们，2027 再见。</div>'
+   + '</div>';
+  return;
+ }
  const urlName=new URLSearchParams(location.search).get('name');
  // 没带名字时，用通用称呼，谁扫码都能收到祝福，不再跳输入页
  const finalName=(urlName||RECIPIENT_NAME||'亲爱的朋友').trim().slice(0,24);
