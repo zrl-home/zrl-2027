@@ -124,7 +124,7 @@ nav{right:5%}#ready{top:36%}#footer{bottom:6vh;font-size:12px;letter-spacing:.08
 </section>
 </main>
 <audio id="beforeHeart" preload="auto" playsinline loop src="bgm.mp3"></audio>
-<audio id="afterHeart" preload="auto" playsinline loop src="bgm.mp3"></audio>
+<audio id="afterHeart" preload="auto" playsinline loop></audio>
 <div id="musicStatus" hidden role="status"></div>
 <nav aria-label="播放控制">
 <button class="round" id="replay" hidden title="重新开始" aria-label="重新开始"><svg viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6"/></svg></button>
@@ -425,14 +425,13 @@ function playTrack(i,prime=false){
 }
 const dissolve=1.15;
 function syncMusic(){
- if(age<T.heart||lastAge>=T.heart+dissolve||!hasScore())return;
- const p=clamp((age-T.heart)/dissolve);
- if(age>=T.heart&&lastAge<T.heart&&hasTrack(1)){
-  songs[1].currentTime=0;setLevel(1,.001);playTrack(1)
+ // 定制版：两首都是同一首 bgm，保持稳定音量，不做切换/暂停
+ if(!hasScore())return;
+ if(hasTrack(0))setLevel(0,.72);
+ if(hasTrack(1)){
+  if(age>=T.heart&&lastAge<T.heart){songs[1].currentTime=0;setLevel(1,.72);playTrack(1)}
+  else setLevel(1,.72)
  }
- if(hasTrack(0))setLevel(0,p===1?0:.72*cos(p*PI/2));
- if(hasTrack(1)&&p>0)setLevel(1,.72*sin(p*PI/2));
- if(p===1)songs[0].pause()
 }
 function startScore(){
  ++runID;prepareSound();
