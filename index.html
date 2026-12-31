@@ -137,6 +137,9 @@ nav{right:5%}#ready{top:36%}#footer{bottom:6vh;font-size:12px;letter-spacing:.08
 <div id="veil" role="dialog" aria-modal="true" aria-labelledby="words" hidden>
 <div id="letter"><canvas width="900" height="558"></canvas><span id="words" class="sr"></span><button class="round" id="close" aria-label="收起星笺"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
 </div>
+<div id="tapStart" hidden style="position:fixed;inset:0;display:grid;place-items:center;background:#04051acc;z-index:99;cursor:pointer">
+<button id="tapStartBtn" style="pointer-events:auto;background:linear-gradient(160deg,#fff6dc 5%,#ffd295 55%,#ffeac9);color:#291929;border:0;border-radius:99px;padding:1.1em 2.6em;font-size:clamp(18px,2.4vw,30px);letter-spacing:.14em;box-shadow:0 0 26px #ffac65aa;font-family:var(--song)">轻点开启 2027 ✨</button>
+</div>
 <script>
 'use strict';
 (()=>{
@@ -1176,10 +1179,21 @@ document.documentElement.classList.add('started');
  $('#intro').hidden=true;$('#intro').classList.add('fade');
  $('#ready').hidden=true;
  $('main').inert=true;
- // 直接进入正片动画
- phase='film';age=0;lastAge=-1;prepareDigit(10);startScore();fx('bell');
- $('main').classList.add('out');document.body.className='playing';
- setTimeout(()=>$('main').hidden=true,790);
+ // 显示“点我开始”按钮：她点这一下，浏览器就允许音乐和音效
+ const tap=$('#tapStart');
+ tap.hidden=false;
+ const begin=()=>{
+  tap.hidden=true;
+  // 这次点击是用户手势，解锁音频
+  soundChosen=true;soundState(true);
+  if(audio&&audio.state!=='running')audio.resume().catch(()=>{});
+  // 直接进入正片动画
+  phase='film';age=0;lastAge=-1;prepareDigit(10);startScore();fx('bell');
+  $('main').classList.add('out');document.body.className='playing';
+  setTimeout(()=>$('main').hidden=true,790);
+ };
+ tap.onclick=begin;
+ $('#tapStartBtn').onclick=e=>{e.stopPropagation();begin()};
 })();
 // ===== 定制结束 =====
 requestAnimationFrame(frame)
