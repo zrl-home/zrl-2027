@@ -123,7 +123,7 @@ nav{right:5%}#ready{top:36%}#footer{bottom:6vh;font-size:12px;letter-spacing:.08
 </div>
 </section>
 </main>
-<audio id="beforeHeart" preload="auto" playsinline loop src="bgm.mp3"></audio>
+<audio id="beforeHeart" preload="auto" playsinline loop></audio>
 <audio id="afterHeart" preload="auto" playsinline loop></audio>
 <div id="musicStatus" hidden role="status"></div>
 <nav aria-label="播放控制">
@@ -1190,6 +1190,15 @@ document.documentElement.classList.add('started');
   phase='film';age=0;lastAge=-1;prepareDigit(10);startScore();fx('bell');
   $('main').classList.add('out');document.body.className='playing';
   setTimeout(()=>$('main').hidden=true,790);
+  // ===== 独立背景音乐：绕开混音系统，全程稳定循环，永不被打断 =====
+  try{
+   if(!window._bgm){
+    window._bgm=new Audio('bgm.mp3');
+    window._bgm.loop=true;
+    window._bgm.volume=.6;
+   }
+   window._bgm.play().catch(()=>{});
+  }catch(e){}
  };
  tap.onclick=begin;
  $('#tapStartBtn').onclick=e=>{e.stopPropagation();begin()};
