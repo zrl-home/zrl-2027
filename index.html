@@ -1171,8 +1171,8 @@ document.documentElement.classList.add('started');
 // ===== 专属定制：自动开演（写死名字则跳过输入页与准备页，全程不闪） =====
 (function autoStart(){
  const urlName=new URLSearchParams(location.search).get('name');
- const finalName=(urlName||RECIPIENT_NAME||'').trim().slice(0,24);
- if(!finalName)return; // 没填名字则保持原输入流程
+ // 没带名字时，用通用称呼，谁扫码都能收到祝福，不再跳输入页
+ const finalName=(urlName||RECIPIENT_NAME||'亲爱的朋友').trim().slice(0,24);
  who=finalName;
  // 立即隐藏输入页与准备页
  $('#intro').hidden=true;$('#intro').classList.add('fade');
